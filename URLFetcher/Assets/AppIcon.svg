@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- URLFetcher's icon: a web page's picture coming down into a folder (a download arrow), on the dark panel the
+       AVA apps share. The source of AppIcon.ico, AppIcon.png and AppIcon.icns: run make-icons.sh after changing it.
+       AppIcon-small.svg is the same picture with fewer lines, for 24 px and under. -->
+  <defs>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#24283b"/>
+      <stop offset="1" stop-color="#16161e"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7aa2f7"/>
+      <stop offset="1" stop-color="#b4c8ff"/>
+    </linearGradient>
+    <linearGradient id="badge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f3549"/>
+      <stop offset="1" stop-color="#1a1b26"/>
+    </linearGradient>
+    <clipPath id="page"><rect x="34" y="70" width="160" height="104" rx="6"/></clipPath>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="url(#panel)"/>
+  <rect x="8.5" y="8.5" width="239" height="239" rx="51.5" fill="none" stroke="#7aa2f7" stroke-opacity="0.55" stroke-width="5"/>
+
+  <!-- the web page: a browser window -->
+  <rect x="24" y="36" width="180" height="148" rx="16" fill="#c0caf5"/>
+  <circle cx="44" cy="53" r="6" fill="#f7768e"/>
+  <circle cx="62" cy="53" r="6" fill="#e0af68"/>
+  <circle cx="80" cy="53" r="6" fill="#9ece6a"/>
+  <rect x="96" y="47" width="96" height="12" rx="6" fill="#565f89" fill-opacity="0.45"/>
+
+  <!-- the picture on it: sky, sun and hills -->
+  <g clip-path="url(#page)">
+    <rect x="34" y="70" width="160" height="104" fill="url(#sky)"/>
+    <circle cx="156" cy="98" r="14" fill="#e0af68"/>
+    <path d="M34 174 L84 112 L118 150 L140 128 L194 174 Z" fill="#41a6b5"/>
+    <path d="M34 174 L84 112 L106 139 L72 174 Z" fill="#2ac3de" fill-opacity="0.35"/>
+  </g>
+
+  <!-- coming down to you -->
+  <circle cx="186" cy="186" r="52" fill="url(#badge)" stroke="#9ece6a" stroke-width="6"/>
+  <g fill="none" stroke="#9ece6a" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M186 156 V204"/>
+    <path d="M164 184 L186 206 L208 184"/>
+    <path d="M162 218 H210" stroke-width="10"/>
+  </g>
+</svg>

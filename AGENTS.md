@@ -11,11 +11,18 @@ downloads them into a chosen folder. MVVM with CommunityToolkit.Mvvm; HTML parsi
 ## Commands
 
 ```bash
-dotnet build URLFetcher.sln                  # needs the .NET 10 SDK; there is no global.json
-dotnet run --project URLFetcher              # no command-line arguments
+dotnet build URLFetcher.sln -warnaserror     # needs the .NET 10 SDK; there is no global.json
+dotnet test URLFetcher.sln                   # URLFetcher.Tests (xunit): the Linux desktop entry
+dotnet run --project URLFetcher              # opens the window
+dotnet run --project URLFetcher -- --version # prints "URLFetcher <version>" and exits
 ```
 
-There are no tests yet, and no CI workflow.
+The program also takes `install-desktop` / `uninstall-desktop` (Linux: adds or removes the app-launcher entry and
+icon under `$XDG_DATA_HOME`, else `~/.local/share`). The version is `<Version>` in `URLFetcher/URLFetcher.csproj`.
+
+CI is `.github/workflows/build.yml`: build (warnings as errors) and test, then a self-contained single-file
+publish for Windows, Linux and macOS (macOS on a `macos-15` runner); pushes to `main` refresh the rolling `latest`
+pre-release and a `v*` tag makes a release whose notes start with `packaging/release-install.md`.
 
 ## Layout
 
@@ -30,7 +37,11 @@ There are no tests yet, and no CI workflow.
   download and cancel commands, plus `DownloadedFileViewModel` and `BoolToColorConverter`.
 - `URLFetcher/Views/MainWindow.axaml(.cs)`: the window. The code-behind answers `FolderSelectionRequested` with
   Avalonia's `StorageProvider` folder picker.
-- `ViewLocator.cs`, `App.axaml(.cs)`, `Program.cs`: the standard Avalonia template start-up.
+- `URLFetcher/Desktop/DesktopEntry.cs`: the Linux `.desktop` file `install-desktop` writes (tested in
+  `URLFetcher.Tests`).
+- `Program.cs`: `--version`, the desktop-entry commands, then the standard Avalonia start-up.
+- `ViewLocator.cs`, `App.axaml(.cs)`: the standard Avalonia template.
+- `packaging/`: the macOS bundle's `Info.plist` and the install notes at the top of each tagged release.
 
 ## Rules that keep it working
 
@@ -40,3 +51,17 @@ There are no tests yet, and no CI workflow.
   and file call so Cancel stops promptly.
 - **Supported formats live in one place.** Add an image type to `ImageExtensions` in `DownloadService`, and to the
   README's list.
+- **The icon** is drawn in `URLFetcher/Assets/AppIcon.svg` (and `AppIcon-small.svg`, on a pixel grid for 16 to
+  24 px). `Assets/make-icons.sh` renders them into `AppIcon.ico` (the .exe's `ApplicationIcon`, and every window's
+  `Icon`), `AppIcon.png` (embedded for `install-desktop`) and `AppIcon.icns`; commit what it writes. A new window
+  needs `Icon="/Assets/AppIcon.ico"`. On macOS the build puts the program in `URLFetcher.app` with `AppIcon.icns`
+  and `packaging/macos/Info.plist`, then `codesign --force --sign -` seals the whole bundle ad hoc and
+  `codesign --verify --deep --strict` checks it; the arm64 build must start there (`--version`). There's no
+  developer ID, so users click **Open Anyway** in System Settings › Privacy & Security the first time; that needs
+  the sealed signature, so don't drop the codesign step. `DesktopEntry.WindowClass` must stay the assembly name
+  (Avalonia's WM_CLASS), or docks won't match the window to its entry.
+- **One self-extracting file.** Publish with `PublishSingleFile`, self-contained, and both
+  `IncludeNativeLibrariesForSelfExtract` and `IncludeAllContentForSelfExtract` (keep the second, though the SDK
+  warns about it): each download is one program with Avalonia's native libraries inside.
+- **`--version` doesn't open a window.** CI runs it to check the packed program starts; on Windows it borrows the
+  starting console with `AttachConsole(-1)`, since this is a WinExe.

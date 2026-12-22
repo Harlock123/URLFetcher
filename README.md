@@ -11,16 +11,28 @@ A cross-platform desktop application built with .NET 10 and Avalonia UI that dow
 - Automatically renames duplicate files with numeric suffixes (image_1.png, image_2.png, etc.)
 - Progress bar and status updates during download
 - Cancel downloads in progress
-- Cross-platform: runs on Windows, macOS, and Linux
+- Cross-platform: runs on Windows, macOS, and Linux, with its own icon on each
 
-## Requirements
+## Install
 
-- .NET 10 SDK or later
+Download from the [latest release](https://github.com/Harlock123/URLFetcher/releases/latest): one download per system, with everything inside (no .NET to install).
 
-## Building
+- **Windows** (`win-x64`, `win-arm64`, `win-x86`): unzip and run `URLFetcher.exe`.
+- **macOS** (`osx-arm64` for Apple silicon, `osx-x64` for Intel): untar and open `URLFetcher.app` (drag it to Applications if you like). It isn't signed with an Apple developer ID, so the first time macOS won't open it ("Apple could not verify URLFetcher is free of malware"): choose **Done**, then open **System Settings › Privacy & Security**, scroll down to the note about URLFetcher and click **Open Anyway** (and **Open Anyway** again, with your password). After that it opens like any other app. If macOS says instead that it "is damaged and can't be opened", it isn't: in Terminal, in the folder the app is in, clear the download mark once, then open it:
+  ```bash
+  xattr -dr com.apple.quarantine URLFetcher.app
+  ```
+- **Linux** (`linux-x64`, `linux-arm64`, `linux-arm`): untar and run `./URLFetcher`. To put it in the app launcher with its icon, run `./URLFetcher install-desktop` once (`./URLFetcher uninstall-desktop` takes it out).
+
+Run `URLFetcher --version` (or `-v`) to see which version you have.
+
+## Building from source
+
+Needs the .NET 10 SDK.
 
 ```bash
 dotnet build
+dotnet test
 ```
 
 ## Running
